@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Professional Portfolio</title>
+    
+    <!-- React & ReactDOM CDNs -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel CDN (to compile JSX in the browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Simple CSS Styling -->
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Project Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-top: 10px;
+        }
+
+        /* Contact Form */
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            background-color: var(--dark);
+            color: white;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <!-- React Code -->
+    <script type="text/babel">
+        const { useState } = React;
+
+        // --- Components ---
+
+        const Navbar = () => (
+            <header>
+                <div className="container">
+                    <nav>
+                        <div className="logo">DevPortfolio</div>
+                        <div className="nav-links">
+                            <a href="#about">About</a>
+                            <a href="#projects">Projects</a>
+                            <a href="#contact">Contact</a>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+        );
+
+        const Hero = () => (
+            <section className="hero container">
+                <h1>Hi, I'm Alex Developer</h1>
+                <p>A passionate Frontend Developer building accessible, pixel-perfect user interfaces.</p>
+                <a href="#contact" className="btn">Get in Touch</a>
+            </section>
+        );
+
+        const About = () => (
+            <section id="about" className="container">
+                <h2>About Me</h2>
+                <div className="card">
+                    <p>
+                        I am a software engineer with 5 years of experience in building web applications. 
+                        I specialize in React, JavaScript, and modern CSS. I love solving complex problems 
+                        and turning them into simple, beautiful interface designs.
+                    </p>
+                    <div style={{marginTop: '15px'}}>
+                        <span className="tag">JavaScript</span>
+                        <span className="tag">React</span>
+                        <span className="tag">Node.js</span>
+                        <span className="tag">CSS3</span>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Projects = () => {
+            const projects = [
+                {
+                    title: "E-Commerce Dashboard",
+                    desc: "A full-featured admin dashboard for managing products and orders.",
+                    tech: ["React", "Tailwind", "Firebase"]
+                },
+                {
+                    title: "Weather App",
+                    desc: "Real-time weather forecasting application using OpenWeather API.",
+                    tech: ["Vue.js", "Axios", "CSS Grid"]
+                },
+                {
+                    title: "Task Manager",
+                    desc: "A drag-and-drop productivity tool for teams.",
+                    tech: ["React", "Redux", "Node.js"]
+                }
+            ];
+
+            return (
+                <section id="projects" className="container">
+                    <h2>My Projects</h2>
+                    <div className="project-grid">
+                        {projects.map((proj, index) => (
+                            <div key={index} className="card">
+                                <h3>{proj.title}</h3>
+                                <p>{proj.desc}</p>
+                                <div>
+                                    {proj.tech.map(t => <span key={t} className="tag">{t}</span>)}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            );
+        };
+
+        const Contact = () => {
+            const [status, setStatus] = useState("");
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setStatus("Thanks for your message! I'll get back to you soon.");
+                // Logic to actually send email would go here
+            };
+
+            return (
+                <section id="contact" className="container">
+                    <h2>Contact Me</h2>
+                    <form onSubmit={handleSubmit}>
+                        <input type="text" placeholder="Your Name" required />
+                        <input type="email" placeholder="Your Email" required />
+                        <textarea rows="5" placeholder="Your Message" required></textarea>
+                        <button type="submit" className="btn" style={{border:'none', cursor:'pointer'}}>Send Message</button>
+                    </form>
+                    {status && <p style={{textAlign:'center', marginTop:'10px', color:'green'}}>{status}</p>}
+                </section>
+            );
+        };
+
+        const Footer = () => (
+            <footer>
+                <p>&copy; {new Date().getFullYear()} Alex Developer. Built with React CDN.</p>
+            </footer>
+        );
+
+        // --- Main App Component ---
+        const App = () => {
+            return (
+                <div>
+                    <Navbar />
+                    <Hero />
+                    <About />
+                    <Projects />
+                    <Contact />
+                    <Footer />
+                </div>
+            );
+        };
+
+        // --- Render ---
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

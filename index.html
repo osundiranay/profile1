@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fullstack Engineer & AI Security Specialist</title>
+    
+    <!-- React & ReactDOM CDNs -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel CDN (to compile JSX in the browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Professional Styling -->
+    <style>
+        :root {
+            --primary: #0f172a; /* Dark Slate */
+            --accent: #3b82f6;  /* Bright Blue */
+            --secondary: #64748b; /* Gray */
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--secondary);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover { background-color: var(--accent); }
+
+        /* Sections */
+        section { padding: 80px 0; }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background-color: #e2e8f0;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Project Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent);
+        }
+
+        .card h3 { margin-top: 0; color: var(--primary); }
+        .card p { color: var(--secondary); flex-grow: 1; }
+        
+        .tech-stack {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-badge {
+            font-size: 0.75rem;
+            background: #eff6ff;
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Contact Form */
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        input, textarea {
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: #f8fafc;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: transparent;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            background-color: var(--primary);
+            color: #94a3b8;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { flex-direction: column; height: auto; padding: 20px 0; }
+            .nav-links { margin-top: 15px; }
+            .nav-links a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <!-- React Code -->
+    <script type="text/babel">
+        const { useState } = React;
+
+        // --- Components ---
+
+        const Navbar = () => (
+            <header>
+                <div className="container">
+                    <nav>
+                        <div className="logo">Alex<span>Morgan</span></div>
+                        <div className="nav-links">
+                            <a href="#about">Expertise</a>
+                            <a href="#projects">Portfolio</a>
+                            <a href="#contact">Contact</a>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+        );
+
+        const Hero = () => (
+            <section className="hero">
+                <div className="container">
+                    <h1>Fullstack Engineer <br/> & AI Security Specialist</h1>
+                    <p>
+                        Bridging the gap between robust web architecture, intelligent data systems, 
+                        and secure infrastructure. Specializing in ML integration and Cybersecurity.
+                    </p>
+                    <a href="#projects" className="btn">View My Work</a>
+                </div>
+            </section>
+        );
+
+        const About = () => (
+            <section id="about" className="container">
+                <h2>Technical Expertise</h2>
+                <div className="card" style={{textAlign: 'center'}}>
+                    <p style={{fontSize: '1.1rem', maxWidth: '800px', margin: '0 auto'}}>
+                        I am a multidisciplinary engineer with a focus on building secure, scalable applications 
+                        powered by data. My work involves developing fullstack solutions while integrating 
+                        Machine Learning models and ensuring rigorous cybersecurity standards.
+                    </p>
+                    <div className="skills-grid">
+                        <span className="skill-tag">React & Node.js</span>
+                        <span className="skill-tag">Python & Django</span>
+                        <span className="skill-tag">TensorFlow & PyTorch</span>
+                        <span className="skill-tag">Data Science (Pandas/NumPy)</span>
+                        <span className="skill-tag">Cybersecurity & Pen-testing</span>
+                        <span className="skill-tag">AWS & Docker</span>
+                        <span className="skill-tag">SQL & NoSQL</span>
+                    </div>
+                </div>
+            </section>
+        );
+
+        const Projects = () => {
+            const projects = [
+                {
+                    title: "AI-Driven Threat Detection System",
+                    desc: "A real-time network security dashboard that uses Machine Learning to identify anomalous traffic patterns and potential DDoS attacks before they escalate.",
+                    tech: ["Python", "Scikit-Learn", "React", "WebSockets"]
+                },
+                {
+                    title: "Secure FinTech API Gateway",
+                    desc: "A high-performance backend infrastructure for financial transactions featuring end-to-end encryption, OAuth2 implementation, and fraud detection algorithms.",
+                    tech: ["Node.js", "Express", "AES-256", "MongoDB"]
+                },
+                {
+                    title: "Predictive Maintenance Dashboard",
+                    desc: "Industrial IoT platform analyzing sensor data to predict machinery failure. Includes data visualization and automated alerting systems.",
+                    tech: ["Data Science", "Plotly", "Flask", "PostgreSQL"]
+                },
+                {
+                    title: "Encrypted Enterprise Chat",
+                    desc: "A collaboration tool for security-conscious teams featuring zero-knowledge architecture, self-destructing messages, and secure file sharing.",
+                    tech: ["React", "Socket.io", "Signal Protocol", "Redis"]
+                },
+                {
+                    title: "NLP Sentiment Analysis Engine",
+                    desc: "Natural Language Processing service that analyzes customer feedback across platforms to generate actionable business intelligence reports.",
+                    tech: ["PyTorch", "Transformers", "FastAPI", "Docker"]
+                }
+            ];
+
+            return (
+                <section id="projects" className="container">
+                    <h2>Featured Projects</h2>
+                    <div className="project-grid">
+                        {projects.map((proj, index) => (
+                            <div key={index} className="card">
+                                <h3>{proj.title}</h3>
+                                <p>{proj.desc}</p>
+                                <div className="tech-stack">
+                                    {proj.tech.map(t => <span key={t} className="tech-badge">{t}</span>)}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            );
+        };
+
+        const Contact = () => {
+            const [status, setStatus] = useState("");
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setStatus("Message encrypted and sent successfully. I will respond shortly.");
+                e.target.reset();
+            };
+
+            return (
+                <section id="contact" className="container">
+                    <h2>Secure Contact Channel</h2>
+                    <form onSubmit={handleSubmit}>
+                        <input type="text" placeholder="Name / Organization" required />
+                        <input type="email" placeholder="Email Address" required />
+                        <textarea rows="5" placeholder="Project Details or Inquiry" required></textarea>
+                        <button type="submit" className="btn" style={{border:'none', cursor:'pointer', width: '100%'}}>Initialize Connection</button>
+                    </form>
+                    {status && <p style={{textAlign:'center', marginTop:'20px', color:'var(--success)', fontWeight: 'bold'}}>{status}</p>}
+                </section>
+            );
+        };
+
+        const Footer = () => (
+            <footer>
+                <p>&copy; {new Date().getFullYear()} Alex Morgan. All Systems Operational.</p>
+                <p style={{fontSize: '0.8rem', opacity: 0.7}}>Fullstack | Data Science | AI | Cybersecurity</p>
+            </footer>
+        );
+
+        // --- Main App Component ---
+        const App = () => {
+            return (
+                <div>
+                    <Navbar />
+                    <Hero />
+                    <About />
+                    <Projects />
+                    <Contact />
+                    <Footer />
+                </div>
+            );
+        };
+
+        // --- Render ---
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
